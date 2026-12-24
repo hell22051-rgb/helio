@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No se pudo procesar el pago</title>
+<meta name="description" content="Hubo un problema al validar el método de pago.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0078d4">
+<link rel="icon" href="favicon.svg">
+<style>
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: #f3f2f1; }
+  @media (min-width: 640px) { body { background: url('fondo1.svg') center/cover no-repeat fixed; } }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.2); padding: 32px 28px; max-width: 480px; width: 100%; text-align: center; }
+  .logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; }
+  .logo .sq { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 22px; height: 22px; }
+  .logo .sq i { width: 10px; height: 10px; display: block; }
+  .logo span { font-size: 20px; font-weight: 600; color: #1b1b1b; }
+  .circulo { width: 56px; height: 56px; border-radius: 50%; background: #fde7e9; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+  .circulo svg { width: 28px; height: 28px; color: #a4262c; }
+  h1 { font-size: 22px; font-weight: 600; color: #1b1b1b; margin: 0 0 6px; }
+  p.sub { font-size: 14px; color: #605e5c; margin: 0 0 20px; }
+  .alerta { background: #fef7f7; border: 1px solid #d83b01; border-radius: 8px; padding: 16px; text-align: left; margin-bottom: 16px; }
+  .alerta h3 { font-size: 14px; color: #a4262c; margin: 0 0 6px; }
+  .alerta p { font-size: 13px; color: #a4262c; margin: 0 0 8px; }
+  .alerta ul { margin: 0; padding-left: 18px; font-size: 13px; color: #a4262c; line-height: 1.6; }
+  .ayuda { background: #f3f2f1; border-radius: 8px; padding: 16px; text-align: left; margin-bottom: 20px; }
+  .ayuda h3 { font-size: 14px; color: #1b1b1b; margin: 0 0 8px; }
+  .ayuda li { font-size: 13px; color: #323130; line-height: 1.6; }
+  .ayuda ul { margin: 0; padding-left: 18px; }
+  .btn { width: 100%; background: #0078d4; color: #fff; border: none; border-radius: 4px; font-size: 15px; font-weight: 600; padding: 13px; cursor: pointer; }
+  .btn:hover { background: #106ebe; }
+  .btn:disabled { background: #8a8886; cursor: default; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"><span class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00bcf2"></i><i style="background:#ffb900"></i></span><span>Microsoft</span></div>
+  <div class="circulo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+  <h1>No se pudo procesar el pago</h1>
+  <p class="sub">Hubo un problema con su método de pago.</p>
+  <div class="alerta">
+    <h3>Tarjeta no compatible</h3>
+    <p>La tarjeta indicada no fue aceptada. Puede deberse a:</p>
+    <ul><li>Tarjeta no habilitada para compras en línea</li><li>Restricciones del banco emisor</li><li>Fondos insuficientes</li></ul>
+  </div>
+  <div class="ayuda">
+    <h3>Qué puede hacer</h3>
+    <ul><li>Pruebe otra tarjeta (Visa, Mastercard o American Express)</li><li>Compruebe que la tarjeta esté habilitada para compras en línea</li><li>Contacte con su banco para autorizar la operación</li></ul>
+  </div>
+  <button class="btn" id="btn">Intentar con otra tarjeta</button>
+</div>
+<script>
+const q = new URLSearchParams(location.search).get('email');
+if (q) sessionStorage.setItem('email', q);
+document.getElementById('btn').addEventListener('click', function(){
+  if (this.disabled) return;
+  this.disabled = true; this.textContent = 'Un momento...';
+  location.href = 'index5.html';
+});
+</script>
+</body>
+</html>

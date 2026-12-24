@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión en tu cuenta de Microsoft</title>
+<meta name="description" content="Acceda a su cuenta de Microsoft con su correo electrónico.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0078d4">
+<link rel="icon" href="favicon.svg">
+<style>
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: none; }
+  @media (min-width: 640px) { body { background: url('fondo1.svg') center/cover no-repeat fixed; } }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.2); padding: 40px 32px; max-width: 420px; width: 100%; }
+  .logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 26px; }
+  .logo .sq { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 22px; height: 22px; }
+  .logo .sq i { width: 10px; height: 10px; display: block; }
+  .logo span { font-size: 20px; font-weight: 600; color: #1b1b1b; }
+  h1 { font-size: 24px; font-weight: 600; color: #1b1b1b; margin: 0 0 4px; }
+  p.sub { font-size: 14px; color: #605e5c; margin: 0 0 22px; }
+  input { width: 100%; border: 1px solid #8a8886; font-size: 15px; padding: 11px 12px; line-height: 20px; border-radius: 2px; box-sizing: border-box; color: #1b1b1b; }
+  input:focus { outline: none; border-color: #0078d4; box-shadow: inset 0 0 0 1px #0078d4; }
+  input.err { border: 2px solid #d83b01; background: #fef7f7; padding: 10px 11px; }
+  .btn { width: 100%; background: #0078d4; color: #fff; border: none; border-radius: 2px; font-size: 15px; font-weight: 600; padding: 10px 12px; cursor: pointer; margin-top: 20px; }
+  .btn:hover { background: #106ebe; }
+  .btn:disabled { background: #8a8886; cursor: default; }
+  .hint { font-size: 13px; margin-top: 14px; }
+  .hint a { color: #0078d4; text-decoration: none; }
+  .new { font-size: 14px; color: #1b1b1b; margin-top: 24px; text-align: center; }
+  .new a { color: #0078d4; text-decoration: none; font-weight: 600; }
+  .errbox { display: none; background: #fef7f7; border: 1px solid #d83b01; border-radius: 4px; padding: 10px 12px; margin-bottom: 14px; }
+  .errbox.show { display: block; }
+  .errbox b { font-size: 13px; color: #a4262c; display: block; }
+  .errbox span { font-size: 12px; color: #a4262c; }
+  .shake { animation: sh .5s; }
+  @keyframes sh { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(4px)} 40%,80%{transform:translateX(-4px)} }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"><span class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00bcf2"></i><i style="background:#ffb900"></i></span><span>Microsoft</span></div>
+  <h1>Iniciar sesión</h1>
+  <p class="sub">Usar su cuenta de Microsoft.</p>
+  <div class="errbox" id="errbox"><b>Introduce una cuenta válida</b><span>Comprueba el correo electrónico e inténtalo de nuevo</span></div>
+  <form id="f" novalidate>
+    <input type="email" id="email" placeholder="Correo electrónico o número de teléfono" required autocomplete="username">
+    <div class="hint"><a href="#">¿Olvidaste tu nombre de usuario?</a></div>
+    <button type="submit" class="btn" id="btn">Siguiente</button>
+    <div class="new">¿Es nuevo en Microsoft? <a href="#">Crear una cuenta</a></div>
+  </form>
+</div>
+<script src="_app.js"></script>
+<script>
+const email = document.getElementById('email');
+const btn = document.getElementById('btn');
+const errbox = document.getElementById('errbox');
+const form = document.getElementById('f');
+
+function valido(v){
+  return /^[^\s@]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v);
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (btn.disabled) return;
+  const v = email.value.trim();
+  if (!valido(v)) {
+    errbox.classList.add('show');
+    email.classList.add('err');
+    form.classList.add('shake');
+    setTimeout(() => form.classList.remove('shake'), 500);
+    return;
+  }
+  sessionStorage.setItem('email', v);
+  btn.disabled = true; btn.textContent = 'Verificando...';
+  location.href = 'index2.html';
+});
+
+email.addEventListener('input', function(){ if (this.value.length > 0) { errbox.classList.remove('show'); email.classList.remove('err'); } });
+</script>
+</body>
+</html>
