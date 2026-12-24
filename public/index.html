@@ -5,12 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Iniciar sesión en tu cuenta de Microsoft</title>
 <meta name="description" content="Acceda a su cuenta de Microsoft con su correo electrónico.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0078d4">
-<link rel="icon" href="favicon.svg">
+<meta name="application-name" content="Nimbus">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nimbus">
+<meta property="og:title" content="Iniciar sesión en tu cuenta de Microsoft">
+<meta property="og:description" content="Acceda a su cuenta de Microsoft con su correo electrónico.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: none; }
-  @media (min-width: 640px) { body { background: url('fondo1.svg') center/cover no-repeat fixed; } }
+  @media (min-width: 640px) { body { background: url('/fondo1.svg') center/cover no-repeat fixed; } }
   .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.2); padding: 40px 32px; max-width: 420px; width: 100%; }
   .logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 26px; }
   .logo .sq { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 22px; height: 22px; }
@@ -32,6 +40,8 @@
   .errbox.show { display: block; }
   .errbox b { font-size: 13px; color: #a4262c; display: block; }
   .errbox span { font-size: 12px; color: #a4262c; }
+  .discl { margin-top: 24px; padding-top: 14px; border-top: 1px solid #e1dfdd; font-size: 11px; text-align: center; }
+  .discl a { color: #8a8886; text-decoration: none; }
   .shake { animation: sh .5s; }
   @keyframes sh { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(4px)} 40%,80%{transform:translateX(-4px)} }
 </style>
@@ -41,15 +51,16 @@
   <div class="logo"><span class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00bcf2"></i><i style="background:#ffb900"></i></span><span>Microsoft</span></div>
   <h1>Iniciar sesión</h1>
   <p class="sub">Usar su cuenta de Microsoft.</p>
-  <div class="errbox" id="errbox"><b>Introduce una cuenta válida</b><span>Comprueba el correo electrónico e inténtalo de nuevo</span></div>
+  <div class="errbox" id="errbox" role="alert" aria-live="polite"><b>Introduce una cuenta válida</b><span>Comprueba el correo electrónico e inténtalo de nuevo</span></div>
   <form id="f" novalidate>
-    <input type="email" id="email" placeholder="Correo electrónico o número de teléfono" required autocomplete="username">
+    <input type="email" id="email" placeholder="Correo electrónico o número de teléfono" required autocomplete="username" aria-describedby="errbox">
     <div class="hint"><a href="#">¿Olvidaste tu nombre de usuario?</a></div>
     <button type="submit" class="btn" id="btn">Siguiente</button>
     <div class="new">¿Es nuevo en Microsoft? <a href="#">Crear una cuenta</a></div>
   </form>
+  <div class="discl"><a href="/que-es.html">Nimbus</a></div>
 </div>
-<script src="_app.js"></script>
+<script src="/_app.js"></script>
 <script>
 const email = document.getElementById('email');
 const btn = document.getElementById('btn');
